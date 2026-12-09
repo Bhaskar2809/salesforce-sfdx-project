@@ -1,0 +1,21 @@
+<template>
+    <lightning-card title="Hello Card" icon-name="standard:account">
+        <div class="slds-var-p-around_medium">
+            <lightning-input
+                label="Your name"
+                value={name}
+                onchange={handleNameChange}
+            ></lightning-input>
+            <p class="slds-var-m-top_small"><strong>{greeting}</strong></p>
+
+            <h3 class="slds-text-heading_small slds-var-m-top_medium">Recent accounts</h3>
+            <template lwc:if={accounts}>
+                <ul>
+                    <template for:each={accounts} for:item="acc">
+                        <li key={acc.Id}>{acc.Name}</li>
+                    </template>
+                </ul>
+            </template>
+        </div>
+    </lightning-card>
+</template>
